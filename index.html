@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Montana Steak House</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    html,body{
+      margin:0;
+      width:100%;
+      height:100%;
+      font-family:Montserrat,system-ui,sans-serif;
+      background:#050505;
+    }
+
+    .hero{
+      position:relative;
+      width:100%;
+      height:100vh;
+      height:100svh;
+      min-height:820px;
+      background:url("background.png") center center / cover no-repeat;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,.5);
+    }
+
+    .header{
+      position:absolute;
+      top:0;
+      left:0;
+      right:0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:28px 60px;
+      z-index:3;
+    }
+
+    .nav{
+      display:flex;
+      gap:28px;
+      font-weight:600;
+      letter-spacing:.08em;
+      font-size:13px;
+    }
+
+    .nav a{
+      color:#fff;
+      text-decoration:none;
+    }
+
+    .logo{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:22px;
+      text-align:center;
+    }
+
+    .logo img{
+      height:clamp(6.5rem, 14vh, 9rem);
+    }
+
+    .logo-mark{
+      text-align:center;
+    }
+
+    .logo-mark img{
+      transform:translateY(10%);
+      height:6rem;
+    }
+
+    .actions{
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+
+    .btn{
+      background:#e10600;
+      color:#fff;
+      border:none;
+      padding:14px 22px;
+      font-weight:700;
+      letter-spacing:.08em;
+      cursor:pointer;
+    }
+
+    .btn-menu{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:clamp(11rem, 18vh, 14rem);
+      z-index:4;
+      background:#e10600;
+      color:#fff;
+      border:none;
+      padding:17.5px 47.5px;
+      font-weight:700;
+      letter-spacing:.08em;
+      cursor:pointer;
+    }
+
+    .hero-content{
+      position:absolute;
+      inset:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:#fff;
+      z-index:2;
+      padding:0 20px;
+    }
+
+    .hero-content h1{
+      font-family:"Playfair Display",serif;
+      font-size:clamp(56px, 10vh, 92px);
+      line-height:1.05;
+      letter-spacing:.08em;
+      margin:0;
+    }
+
+    .hero-content p{
+      max-width:620px;
+      margin:24px auto 0;
+      font-size:14px;
+      color:#d6d6d6;
+    }
+
+    .hours{
+      position:absolute;
+      bottom:clamp(56px, 9vh, 80px);
+      left:50%;
+      transform:translateX(-50%);
+      font-size:13px;
+      color:#fff;
+      text-align:center;
+      z-index:2;
+    }
+
+    .address{
+      position:absolute;
+      bottom:clamp(20px, 4vh, 30px);
+      left:50%;
+      transform:translateX(-50%);
+      font-size:13px;
+      color:#c7c7c7;
+      text-align:center;
+      z-index:2;
+    }
+
+    .reserve-fixed{
+      position:fixed;
+      bottom:24px;
+      right:24px;
+      background:#e10600;
+      color:#fff;
+      padding:13px 22px;
+      font-weight:700;
+      letter-spacing:.06em;
+      border:none;
+      cursor:pointer;
+      z-index:5;
+      border-radius:0.7rem;
+    }
+
+    .section-separator{
+      width:100%;
+      height:50px;
+      background:#050505;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .section-separator::after{
+      content:"";
+      width:70%;
+      height:1px;
+      background:rgba(255,255,255,.25);
+    }
+
+    .hours-section{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      min-height:auto;
+    }
+
+    .hours-left{
+      position:relative;
+      padding:80px 100px;
+      color:#fff;
+      font-family:Montserrat,system-ui,sans-serif;
+    }
+
+    .hours-left::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:url("bleu.png") center center / cover no-repeat;
+      opacity:0.15;
+      z-index:0;
+    }
+
+    .hours-left > *{
+      position:relative;
+      z-index:1;
+    }
+
+    .hours-left h2{
+      font-size:36px;
+      letter-spacing:.18em;
+      font-weight:600;
+      margin:0 0 60px;
+    }
+
+    .row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 0;
+      border-bottom:1px dotted rgba(255,255,255,.25);
+      font-size:16px;
+      letter-spacing:.05em;
+    }
+
+    .row span:last-child{
+      font-weight:600;
+    }
+
+    .hours-right{
+      background:url("plat.png") center center / cover no-repeat;
+    }
+
+    .reviews-section{
+      background:#050505;
+      padding:90px 80px;
+      font-family:Montserrat,system-ui,sans-serif;
+      color:#fff;
+    }
+
+    .reviews-title{
+      text-align:center;
+      font-size:34px;
+      font-weight:700;
+      margin-bottom:70px;
+    }
+
+    .reviews-wrapper{
+      max-width:1400px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:320px 1fr 1fr 1fr;
+      gap:50px;
+      align-items:flex-start;
+    }
+
+    .reviews-summary{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .summary-score{
+      font-size:26px;
+      font-weight:700;
+    }
+
+    .summary-stars{
+      font-size:24px;
+      color:#fbbc04;
+      letter-spacing:2px;
+    }
+
+    .summary-count{
+      font-size:14px;
+      color:#b0b0b0;
+    }
+
+    .summary-google img{
+      height:26px;
+      margin-top:4px;
+    }
+
+    .review-card{
+      font-size:14px;
+      line-height:1.7;
+      color:#e6e6e6;
+    }
+
+    .review-header{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .avatar{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+    }
+
+    .avatar.purple{ background:#7b1fa2 }
+    .avatar.green{ background:#00796b }
+
+    .review-meta .name{
+      font-weight:700;
+    }
+
+    .review-meta .time{
+      font-size:12px;
+      color:#a9a9a9;
+    }
+
+    .google-icon{
+      margin-left:auto;
+      width:18px;
+      height:18px;
+      opacity:.9;
+    }
+
+    .review-stars{
+      margin:12px 0 8px;
+      font-size:18px;
+      color:#fbbc04;
+    }
+
+    .socials{
+      display:flex;
+      gap:22px;
+      justify-content:center;
+    }
+
+    .socials a{
+      width:22px;
+      height:22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+    }
+
+    .socials svg{
+      width:100%;
+      height:100%;
+      fill:#c8c8c8;
+      transition:fill .2s ease;
+    }
+
+    .socials a:hover svg{
+      fill:#e10600;
+    }
+
+    .footer{
+      background:#0a0a0a;
+      color:#fff;
+      font-family:Montserrat,system-ui,sans-serif;
+    }
+
+    .footer-top{
+      padding-top:2rem;
+      padding-bottom:3.5rem;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:40px;
+    }
+
+    .footer-brand{
+      text-align:center;
+    }
+
+    .logo-mark{
+      font-family:Playfair Display,serif;
+      font-size:56px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .logo-text strong{
+      display:block;
+      font-size:20px;
+      letter-spacing:.15em;
+    }
+
+    .logo-text span{
+      font-size:12px;
+      letter-spacing:.18em;
+    }
+
+    .footer-infos{
+      display:flex;
+      gap:40px;
+      flex-wrap:wrap;
+      justify-content:center;
+      font-size:14px;
+    }
+
+    .info{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#cfcfcf;
+    }
+
+    .info svg{
+      width:18px;
+      height:18px;
+      fill:#e10600;
+    }
+
+    .footer-bottom{
+      background:#050505;
+      padding:40px 60px;
+    }
+
+    .socials{
+      display:flex;
+      gap:22px;
+      justify-content:center;
+      font-size:18px;
+      margin-bottom:30px;
+      color:#c8c8c8;
+    }
+
+    .footer-nav{
+      display:flex;
+      gap:30px;
+      justify-content:center;
+      flex-wrap:wrap;
+      font-size:14px;
+      color:#c8c8c8;
+    }
+
+    .footer-separator{
+      height:1px;
+      background:rgba(255,255,255,.12);
+      margin:30px 0;
+    }
+
+    .footer-meta{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:13px;
+      color:#8c8c8c;
+    }
+
+    .langs{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .flag{
+      width:18px;
+      height:12px;
+      display:inline-block;
+    }
+
+    .flag.fr{
+      background:linear-gradient(90deg,#0055a4 33%,#fff 33% 66%,#ef4135 66%);
+    }
+
+    .flag.en{
+      background:#00247d;
+    }
+
+    .menu-section{
+      background:#050505;
+      color:#fff;
+      padding:110px 80px;
+      font-family:Montserrat,system-ui,sans-serif;
+    }
+
+    .menu-inner{
+      max-width:1400px;
+      margin:0 auto;
+    }
+
+    .menu-head{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .menu-head h2{
+      font-family:"Playfair Display",serif;
+      font-size:46px;
+      letter-spacing:.12em;
+      margin:0 0 18px;
+    }
+
+    .menu-head p{
+      margin:0 auto;
+      max-width:760px;
+      font-size:14px;
+      color:#cfcfcf;
+      line-height:1.8;
+    }
+
+    .menu-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px 70px;
+    }
+
+    .menu-col h3{
+      font-size:13px;
+      letter-spacing:.18em;
+      margin:0 0 22px;
+      color:#fff;
+    }
+
+    .menu-item{
+      padding:18px 0;
+      border-bottom:1px dotted rgba(255,255,255,.18);
+    }
+
+    .menu-line{
+      display:flex;
+      align-items:baseline;
+      justify-content:space-between;
+      gap:22px;
+    }
+
+    .menu-name{
+      font-weight:700;
+      letter-spacing:.02em;
+      color:#fff;
+    }
+
+    .menu-price{
+      font-weight:700;
+      letter-spacing:.06em;
+      color:#e10600;
+      white-space:nowrap;
+    }
+
+    .menu-desc{
+      margin:10px 0 0;
+      font-size:13px;
+      color:#bdbdbd;
+      line-height:1.7;
+    }
+
+    .menu-cta{
+      display:flex;
+      justify-content:center;
+      margin-top:70px;
+    }
+
+    .menu-btn{
+      background:#e10600;
+      color:#fff;
+      border:none;
+      padding:14px 22px;
+      font-weight:700;
+      letter-spacing:.08em;
+      cursor:pointer;
+    }
+
+
+
+    
+    
+    @media (max-width:1920px) and (max-height:1080px){
+      .hero{
+        height:100svh;
+        min-height:820px;
+      }
+
+      .header{
+        padding:24px 56px;
+      }
+
+      .nav{
+        gap:26px;
+        font-size:13px;
+      }
+
+      .logo{
+        top:20px;
+      }
+
+      .logo img{
+        height:8.5rem;
+      }
+
+      .hero-content{
+        padding:0 24px;
+      }
+
+      .hero-content h1{
+        font-size:84px;
+      }
+
+      .hero-content p{
+        max-width:640px;
+        margin-top:22px;
+        font-size:14px;
+      }
+
+      .btn{
+        padding:13px 20px;
+      }
+
+      .btn-menu{
+        bottom:clamp(10rem, 16vh, 13.5rem);
+        padding:16px 46px;
+      }
+
+      .hours{
+        bottom:72px;
+        font-size:13px;
+      }
+
+      .address{
+        bottom:26px;
+        font-size:13px;
+      }
+
+      .reserve-fixed{
+        right:22px;
+        bottom:22px;
+        padding:13px 22px;
+      }
+
+      .section-separator{
+        height:46px;
+      }
+
+      .section-separator::after{
+        width:70%;
+      }
+
+      .hours-left{
+        padding:72px 92px;
+      }
+
+      .hours-left h2{
+        font-size:34px;
+        margin-bottom:54px;
+      }
+
+      .row{
+        padding:16px 0;
+        font-size:16px;
+      }
+
+      .reviews-section{
+        padding:84px 72px;
+      }
+
+      .reviews-title{
+        font-size:32px;
+        margin-bottom:64px;
+      }
+
+      .reviews-wrapper{
+        grid-template-columns:320px 1fr 1fr 1fr;
+        gap:46px;
+      }
+
+      .summary-score{
+        font-size:26px;
+      }
+
+      .summary-stars{
+        font-size:24px;
+      }
+
+      .review-card{
+        font-size:14px;
+      }
+
+      .menu-section{
+        padding:100px 72px;
+      }
+
+      .menu-head{
+        margin-bottom:64px;
+      }
+
+      .menu-head h2{
+        font-size:44px;
+      }
+
+      .menu-head p{
+        max-width:760px;
+        font-size:14px;
+      }
+
+      .menu-grid{
+        gap:54px 64px;
+      }
+
+      .menu-item{
+        padding:16px 0;
+      }
+
+      .menu-desc{
+        font-size:13px;
+      }
+
+      .menu-cta{
+        margin-top:64px;
+      }
+
+      .footer-bottom{
+        padding:38px 56px;
+      }
+    }
+
+    @media (min-width:1600px) and (max-width:1920px) and (max-height:900px){
+      .hero{
+        min-height:740px;
+      }
+
+      .hero-content h1{
+        font-size:76px;
+      }
+
+      .btn-menu{
+        bottom:clamp(8.5rem, 14vh, 11.5rem);
+      }
+
+      .hours{
+        bottom:64px;
+      }
+
+      .address{
+        bottom:22px;
+      }
+    }
+
+
+
+
+    @media (max-width:1024px) and (max-height:768px){
+      .hero{
+        height:100svh;
+        min-height:640px;
+      }
+
+      .header{
+        padding:18px 26px;
+      }
+
+      .nav{
+        gap:18px;
+        font-size:12px;
+      }
+
+      .logo{
+        top:18px;
+      }
+
+      .logo img{
+        height:7.2rem;
+      }
+
+      .btn{
+        padding:12px 18px;
+        font-size:12px;
+      }
+
+      .hero-content{
+        padding:0 22px;
+      }
+
+      .hero-content h1{
+        font-size:58px;
+        line-height:1.07;
+        letter-spacing:.07em;
+      }
+
+      .hero-content p{
+        max-width:560px;
+        margin-top:18px;
+        font-size:13px;
+      }
+
+      .btn-menu{
+        bottom:clamp(7.5rem, 17vh, 10.5rem);
+        padding:15px 42px;
+      }
+
+      .hours{
+        bottom:64px;
+        font-size:12px;
+      }
+
+      .address{
+        bottom:26px;
+        font-size:12px;
+      }
+
+      .reserve-fixed{
+        right:18px;
+        bottom:18px;
+        padding:12px 18px;
+        font-size:12px;
+      }
+
+      .section-separator{
+        height:44px;
+      }
+
+      .section-separator::after{
+        width:78%;
+      }
+
+      .hours-section{
+        grid-template-columns:1fr;
+      }
+
+      .hours-right{
+        min-height:52vh;
+      }
+
+      .hours-left{
+        padding:56px 42px;
+      }
+
+      .hours-left h2{
+        font-size:28px;
+        margin-bottom:40px;
+      }
+
+      .row{
+        padding:14px 0;
+        font-size:14px;
+      }
+
+      .reviews-section{
+        padding:70px 34px;
+      }
+
+      .reviews-title{
+        font-size:28px;
+        margin-bottom:48px;
+      }
+
+      .reviews-wrapper{
+        grid-template-columns:1fr 1fr;
+        gap:34px;
+        row-gap:44px;
+      }
+
+      .menu-section{
+        padding:78px 34px;
+      }
+
+      .menu-head{
+        margin-bottom:48px;
+      }
+
+      .menu-head h2{
+        font-size:36px;
+      }
+
+      .menu-head p{
+        max-width:680px;
+        font-size:13px;
+      }
+
+      .menu-grid{
+        grid-template-columns:1fr;
+        gap:40px;
+      }
+
+      .menu-item{
+        padding:14px 0;
+      }
+
+      .menu-desc{
+        font-size:13px;
+      }
+
+      .menu-cta{
+        margin-top:48px;
+      }
+
+      .footer-bottom{
+        padding:34px 26px;
+      }
+
+      .footer-meta{
+        flex-direction:column;
+        gap:14px;
+      }
+    }
+
+    @media (max-width:1024px) and (min-height:769px) and (max-height:1200px){
+      .hero{
+        height:100svh;
+        min-height:720px;
+      }
+
+      .btn-menu{
+        bottom:clamp(8.5rem, 15vh, 11rem);
+      }
+    }
+
+
+
+
+    @media (max-width:768px) and (max-height:900px){
+      .hero{
+        height:100svh;
+        min-height:620px;
+      }
+
+      .header{
+        padding:16px 20px;
+      }
+
+      .nav{
+        display:none;
+      }
+
+      .actions{
+        display:none;
+      }
+
+      .logo{
+        top:16px;
+      }
+
+      .logo img{
+        height:6.3rem;
+      }
+
+      .hero-content{
+        padding:0 18px;
+      }
+
+      .hero-content h1{
+        font-size:44px;
+        line-height:1.08;
+        letter-spacing:.06em;
+      }
+
+      .hero-content p{
+        max-width:520px;
+        margin-top:16px;
+        font-size:13px;
+      }
+
+      .btn-menu{
+        bottom:clamp(7.2rem, 18vh, 10rem);
+        padding:14px 40px;
+        font-size:12px;
+      }
+
+      .hours{
+        bottom:74px;
+        font-size:12px;
+      }
+
+      .address{
+        bottom:40px;
+        font-size:12px;
+      }
+
+      .reserve-fixed{
+        right:16px;
+        bottom:16px;
+        padding:12px 16px;
+        font-size:12px;
+      }
+
+      .section-separator{
+        height:42px;
+      }
+
+      .section-separator::after{
+        width:86%;
+      }
+
+      .hours-section{
+        grid-template-columns:1fr;
+      }
+
+      .hours-right{
+        min-height:50vh;
+      }
+
+      .hours-left{
+        padding:52px 26px;
+      }
+
+      .hours-left h2{
+        font-size:24px;
+        margin-bottom:34px;
+      }
+
+      .row{
+        padding:13px 0;
+        font-size:13px;
+      }
+
+      .reviews-section{
+        padding:64px 22px;
+      }
+
+      .reviews-title{
+        font-size:26px;
+        margin-bottom:44px;
+      }
+
+      .reviews-wrapper{
+        grid-template-columns:1fr;
+        gap:40px;
+      }
+
+      .menu-section{
+        padding:70px 22px;
+      }
+
+      .menu-head{
+        margin-bottom:44px;
+      }
+
+      .menu-head h2{
+        font-size:32px;
+        letter-spacing:.10em;
+      }
+
+      .menu-head p{
+        max-width:560px;
+        font-size:13px;
+      }
+
+      .menu-grid{
+        grid-template-columns:1fr;
+        gap:36px;
+      }
+
+      .menu-item{
+        padding:14px 0;
+      }
+
+      .menu-desc{
+        font-size:13px;
+      }
+
+      .menu-cta{
+        margin-top:44px;
+      }
+
+      .footer-bottom{
+        padding:30px 20px;
+      }
+
+      .footer-meta{
+        flex-direction:column;
+        gap:14px;
+      }
+    }
+
+    @media (max-width:768px) and (min-height:901px){
+      .hero{
+        height:100svh;
+        min-height:720px;
+      }
+
+      .btn-menu{
+        bottom:clamp(8rem, 16vh, 10.5rem);
+      }
+    }
+
+
+
+
+    @media (max-width:375px) and (max-height:740px){
+      .hero{
+        height:100svh;
+        min-height:600px;
+      }
+
+      .header{
+        padding:14px 16px;
+      }
+
+      .nav{
+        display:none;
+      }
+
+      .actions{
+        display:none;
+      }
+
+      .logo{
+        top:12px;
+      }
+
+      .logo img{
+        height:5.2rem;
+      }
+
+      .hero-content{
+        padding:0 14px;
+      }
+
+      .hero-content h1{
+        font-size:34px;
+        line-height:1.1;
+        letter-spacing:.05em;
+      }
+
+      .hero-content p{
+        max-width:320px;
+        margin-top:14px;
+        font-size:12px;
+        line-height:1.7;
+      }
+
+      .btn-menu{
+        bottom:clamp(6.4rem, 16vh, 8.4rem);
+        padding:12px 34px;
+        font-size:12px;
+        letter-spacing:.08em;
+      }
+
+      .hours{
+        bottom:70px;
+        font-size:11px;
+      }
+
+      .address{
+        bottom:40px;
+        font-size:11px;
+        max-width:92%;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+      }
+
+      .reserve-fixed{
+        right:12px;
+        bottom:12px;
+        padding:11px 14px;
+        font-size:11px;
+        border-radius:.65rem;
+      }
+
+      .section-separator{
+        height:38px;
+      }
+
+      .section-separator::after{
+        width:88%;
+      }
+
+      .hours-section{
+        grid-template-columns:1fr;
+      }
+
+      .hours-right{
+        min-height:46vh;
+      }
+
+      .hours-left{
+        padding:42px 18px;
+      }
+
+      .hours-left h2{
+        font-size:20px;
+        margin-bottom:26px;
+        letter-spacing:.14em;
+      }
+
+      .row{
+        padding:11px 0;
+        font-size:12px;
+        letter-spacing:.04em;
+      }
+
+      .reviews-section{
+        padding:54px 16px;
+      }
+
+      .reviews-title{
+        font-size:22px;
+        margin-bottom:34px;
+      }
+
+      .reviews-wrapper{
+        grid-template-columns:1fr;
+        gap:34px;
+      }
+
+      .review-card{
+        font-size:13px;
+      }
+
+      .avatar{
+        width:38px;
+        height:38px;
+        font-size:16px;
+      }
+
+      .menu-section{
+        padding:58px 16px;
+      }
+
+      .menu-head{
+        margin-bottom:34px;
+      }
+
+      .menu-head h2{
+        font-size:28px;
+        letter-spacing:.10em;
+      }
+
+      .menu-head p{
+        font-size:12px;
+        max-width:320px;
+      }
+
+      .menu-grid{
+        grid-template-columns:1fr;
+        gap:30px;
+      }
+
+      .menu-col h3{
+        font-size:12px;
+      }
+
+      .menu-item{
+        padding:12px 0;
+      }
+
+      .menu-line{
+        gap:16px;
+      }
+
+      .menu-desc{
+        font-size:12px;
+      }
+
+      .menu-cta{
+        margin-top:34px;
+      }
+
+      .menu-btn{
+        padding:12px 18px;
+        font-size:12px;
+      }
+
+      .footer-top{
+        gap:28px;
+      }
+
+      .footer-infos{
+        gap:16px;
+        padding:0 12px;
+        text-align:center;
+      }
+
+      .footer-bottom{
+        padding:26px 16px;
+      }
+
+      .socials{
+        gap:18px;
+        margin-bottom:22px;
+      }
+
+      .footer-meta{
+        flex-direction:column;
+        gap:12px;
+      }
+    }
+
+    @media (max-width:375px) and (min-height:741px){
+      .hero{
+        height:100svh;
+        min-height:680px;
+      }
+
+      .btn-menu{
+        bottom:clamp(7.2rem, 14vh, 9.2rem);
+      }
+    }
+
+
+  </style>
+
+</head>
+
+<body>
+  <section class="hero">
+    <div class="overlay"></div>
+
+    <header class="header">
+      <nav class="nav">
+        <a href="#">ACCUEIL</a>
+        <a href="#">LA CARTE</a>
+        <a href="#">RÉSERVATION</a>
+      </nav>
+
+      <div class="logo">
+        <img src="logo.png">
+      </div>
+
+      <div class="actions">
+        <button class="btn">RÉSERVER UNE TABLE</button>
+      </div>
+    </header>
+
+    <div class="hero-content">
+      <h1>BIENVENUE<br>AU LONE STAR </h1>
+      <p>Plongez dans l’excellence culinaire avec notre bœuf Black Angus d’Argentine. Votre table vous attend pour une expérience inoubliable.</p>
+    </div>
+
+    <div>
+      <button class="btn-menu">LA CARTE</button>
+    </div>
+    
+    <div class="hours">
+      Tous les jours de 12:00 à 14:30<br>
+      et 18:30 à 22:45
+    </div>
+
+    <div class="address">
+      1592 Rue des Tilleuls, 62113 Sailly-Labourse, France
+    </div>
+
+    <button class="reserve-fixed">Réserver une table</button>
+  </section>
+
+  <section class="section-separator"></section>
+
+  <section class="hours-section">
+    <div class="hours-left">
+      <h2>HORAIRES D’OUVERTURE</h2>
+
+      <div class="row"><span>Lundi</span><span>Fermé</span></div>
+      <div class="row"><span>Mardi</span><span>12:00 - 14:30 et 19:00 - 22:30</span></div>
+      <div class="row"><span>Mercredi</span><span>12:00 - 14:30 et 19:00 - 22:30</span></div>
+      <div class="row"><span>Jeudi</span><span>12:00 - 14:30 et 19:00 - 22:30</span></div>
+      <div class="row"><span>Vendredi</span><span>12:00 - 14:30 et 19:00 - 23:00</span></div>
+      <div class="row"><span>Samedi</span><span>12:00 - 15:00 et 19:00 - 23:00</span></div>
+      <div class="row"><span>Dimanche</span><span>12:00 - 15:00 et 19:00 - 22:00</span></div>
+
+    </div>
+
+    <div class="hours-right"></div>
+  </section>
+
+  <section class="section-separator"></section>
+
+  <section id="menu" class="menu-section">
+    <div class="menu-inner">
+      <header class="menu-head">
+        <h2>LA CARTE</h2>
+        <p>Une sélection de viandes d’exception, grillées à la perfection, accompagnées de produits frais.</p>
+      </header>
+
+      <div class="menu-grid">
+        <div class="menu-col">
+          <h3>ENTRÉES</h3>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Tartare de bœuf Black Angus</span>
+              <span class="menu-price">14€</span>
+            </div>
+            <p class="menu-desc">Câpres, échalotes, huile d’olive, toast grillé.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Carpaccio de bœuf</span>
+              <span class="menu-price">13€</span>
+            </div>
+            <p class="menu-desc">Parmesan, roquette, copeaux, crème balsamique.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Salade Caesar</span>
+              <span class="menu-price">12€</span>
+            </div>
+            <p class="menu-desc">Poulet grillé, parmesan, croûtons, sauce maison.</p>
+          </div>
+        </div>
+
+        <div class="menu-col">
+          <h3>PLATS</h3>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Entrecôte (300g)</span>
+              <span class="menu-price">26€</span>
+            </div>
+            <p class="menu-desc">Frites maison ou pommes grenailles, sauce au choix.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Tomahawk à partager (1kg)</span>
+              <span class="menu-price">79€</span>
+            </div>
+            <p class="menu-desc">Cuisson au feu, accompagnements au choix, sauce maison.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Burger Black Angus</span>
+              <span class="menu-price">18€</span>
+            </div>
+            <p class="menu-desc">Cheddar affiné, oignons confits, bacon, pickles.</p>
+          </div>
+        </div>
+
+        <div class="menu-col">
+          <h3>DESSERTS</h3>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Brownie chocolat</span>
+              <span class="menu-price">8€</span>
+            </div>
+            <p class="menu-desc">Noix, cœur fondant, glace vanille.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Cheesecake</span>
+              <span class="menu-price">8€</span>
+            </div>
+            <p class="menu-desc">Coulis fruits rouges, base biscuitée.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Crème brûlée</span>
+              <span class="menu-price">7€</span>
+            </div>
+            <p class="menu-desc">Vanille, caramelisation minute.</p>
+          </div>
+        </div>
+
+        <div class="menu-col">
+          <h3>BOISSONS</h3>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Soda / Eau</span>
+              <span class="menu-price">4€</span>
+            </div>
+            <p class="menu-desc">33cl / 50cl selon la boisson.</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Bière pression</span>
+              <span class="menu-price">6€</span>
+            </div>
+            <p class="menu-desc">25cl (50cl +3€).</p>
+          </div>
+
+          <div class="menu-item">
+            <div class="menu-line">
+              <span class="menu-name">Verre de vin</span>
+              <span class="menu-price">6€</span>
+            </div>
+            <p class="menu-desc">Rouge / Blanc / Rosé.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-cta">
+        <button class="menu-btn">TÉLÉCHARGER LE MENU</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-separator"></section>
+
+  <section class="reviews-section">
+    <h2 class="reviews-title">les avis</h2>
+
+    <div class="reviews-wrapper">
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar purple">V</div>
+          <div class="review-meta">
+            <div class="name">valerie moulin</div>
+            <div class="time">il y a 1 mois</div>
+          </div>
+          <img class="google-icon" src="https://www.gstatic.com/images/branding/product/1x/gsa_48dp.png">
+        </div>
+
+        <div class="review-stars">★★★★★</div>
+
+        <p>
+          Superbe lieu très bien rénové. Des petites tables et chaises près du bar
+          très cosy... Décoration très belle et accueil...
+        </p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar green">J</div>
+          <div class="review-meta">
+            <div class="name">Jeanne Marie Fourr...</div>
+            <div class="time">il y a 3 mois</div>
+          </div>
+          <img class="google-icon" src="https://www.gstatic.com/images/branding/product/1x/gsa_48dp.png">
+        </div>
+
+        <div class="review-stars">★★★★★</div>
+
+        <p>
+          Accueil formidable, service excellent et repas succulent.
+          Quel merveille pour moi d'avoir partagé une magnifique soiré...
+        </p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar purple">M</div>
+          <div class="review-meta">
+            <div class="name">Maryse Gros</div>
+            <div class="time">il y a 3 mois</div>
+          </div>
+          <img class="google-icon" src="https://www.gstatic.com/images/branding/product/1x/gsa_48dp.png">
+        </div>
+
+        <div class="review-stars">★★★★★</div>
+
+        <p>
+          Bonjour, nous avons séjourné dans cette petite auberge à la mi-août
+          à l’occasion d’un mariage dans la région. Nous...
+        </p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <div class="avatar green">M</div>
+          <div class="review-meta">
+            <div class="name">mathieu leroy</div>
+            <div class="time">il y a 2 semaines</div>
+          </div>
+          <img class="google-icon" src="https://www.gstatic.com/images/branding/product/1x/gsa_48dp.png">
+        </div>
+
+        <div class="review-stars">★★★★★</div>
+
+        <p>
+          Endroit très agréable et bien pensé. Ambiance chaleureuse,
+          service attentif et cadre soigné. On s’y sent bien dès l’arrivée.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-mark"><img src="logo.png" alt="Logo"></div>
+        <div class="logo-text">
+          <strong>LONE STAR</strong>
+          <span>L'EXCELLENCE CULINAIRE</span>
+        </div>
+      </div>
+
+      <div class="footer-infos">
+        <div class="info">
+          <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.5 3 3.6 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.3 1 .3 2.1.5 3.4.5.7 0 1.2.5 1.2 1.2V21c0 .7-.5 1.2-1.2 1.2C9.4 22.2 1.8 14.6 1.8 5.2 1.8 4.5 2.3 4 3 4h3.6c.7 0 1.2.5 1.2 1.2 0 1.2.2 2.4.5 3.4.1.4 0 .9-.3 1.2L6.6 10.8z"/></svg>
+          +33 03.81.32.20.00
+        </div>
+
+        <div class="info">
+          <svg viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.4 6.8 11.8 7.1 12.1.5.5 1.3.5 1.8 0 .3-.3 7.1-6.7 7.1-12.1 0-4.4-3.6-8-8-8zm0 11.2c-1.8 0-3.2-1.4-3.2-3.2S10.2 6.8 12 6.8s3.2 1.4 3.2 3.2-1.4 3.2-3.2 3.2z"/></svg>
+          1592 Rue des Tilleuls, 62113 Sailly-Labourse, France
+        </div>
+
+        <div class="info">
+          <svg viewBox="0 0 24 24"><path d="M2 6c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6zm2 0l8 5 8-5H4zm16 12V8l-8 5-8-5v10h16z"/></svg>
+          Contact
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="socials">
+        <a aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.4v-2.9h2.4V9.7c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .1 2 .1v2.2h-1.1c-1.1 0-1.4.7-1.4 1.4v1.7h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+        </a>
+
+        <a aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm5.2-.9a1.1 1.1 0 1 0 0-2.2 1.1 1.1 0 0 0 0 2.2z"/></svg>
+        </a>
+
+        <a aria-label="X (Twitter)">
+          <svg viewBox="0 0 24 24"><path d="M18.2 2H21l-6.6 7.6L22 22h-6.9l-5-6.5L4.4 22H1.6l7.1-8.1L2 2h7l4.5 5.9L18.2 2z"/></svg>
+        </a>
+
+        <a aria-label="Pinterest">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.7 19.3c-.1-.8-.2-2 .1-2.9.2-.8 1.5-5.2 1.5-5.2s-.4-.8-.4-2c0-1.9 1.1-3.3 2.4-3.3 1.1 0 1.7.8 1.7 1.8 0 1.1-.7 2.8-1.1 4.3-.3 1.3.6 2.3 1.9 2.3 2.3 0 4.1-2.4 4.1-5.9 0-3.1-2.2-5.3-5.4-5.3-3.7 0-5.9 2.8-5.9 5.7 0 1.1.4 2.3.9 2.9.1.1.1.2.1.4-.1.4-.3 1.3-.4 1.5-.1.3-.2.3-.5.2-1.8-.8-2.9-3.3-2.9-5.3 0-4.3 3.1-8.2 9-8.2 4.7 0 8.4 3.4 8.4 7.9 0 4.7-3 8.5-7.1 8.5-1.4 0-2.7-.7-3.2-1.6l-.8 3.1c-.3 1.1-1 2.5-1.5 3.4A10 10 0 0 0 12 2z"/></svg>
+        </a>
+
+        <a aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM3 9h4v12H3V9zm7 0h3.8v1.6h.1c.5-.9 1.7-1.8 3.5-1.8 3.8 0 4.5 2.5 4.5 5.7V21h-4v-5.3c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4V9z"/></svg>
+        </a>
+      </div>
+
+      <div class="footer-separator"></div>
+
+      <div class="footer-meta">
+        <a>Mentions légales</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
